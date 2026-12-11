@@ -1,2 +1,3 @@
 # MountainSlide
-A polished 3D snow-tubing game with 50 courses
+A 3D snow-tubing game with 50 courses.
+Side project. Not planning to advertise.
