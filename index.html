@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#a9d8f4" />
+    <meta name="description" content="Race a snow tube down 50 wild mountain runs in MountainSlide." />
+    <title>MountainSlide — Find your line</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="game" aria-label="MountainSlide game">
+      <canvas id="world" aria-label="3D snowy downhill course"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="MountainSlide home">
+          <span class="brand-mark">M</span><span>mountain<span class="brand-light">slide</span></span>
+        </a>
+        <div class="top-actions">
+          <button class="sound-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">♫</button>
+          <button class="icon-button" id="open-levels" aria-label="Choose level" title="Choose level">☷</button>
+        </div>
+      </header>
+
+      <section class="hud hidden" id="hud" aria-live="polite">
+        <div class="hud-distance"><span class="hud-kicker">RUN DISTANCE</span><strong><span id="distance">0</span><small>m</small></strong></div>
+        <div class="hud-level"><span id="world-name">FROSTFALL</span><b id="level-number">01</b><span id="level-title">Pinecone Pass</span></div>
+        <div class="hud-stats"><span class="speed-label">SPEED</span><strong><span id="speed">0</span><small> km/h</small></strong><div class="progress-track"><span id="progress"></span></div></div>
+      </section>
+
+      <div class="toast hidden" id="toast" role="status"></div>
+      <div class="mobile-hint" id="mobile-hint">DRAG TO STEER <span>↔</span></div>
+
+      <section class="overlay" id="home-screen">
+        <div class="home-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> THE MOUNTAIN IS YOURS</div>
+          <h1>Find your<br /><em>line.</em></h1>
+          <p>One tube. Fifty runs. A whole mountain<br class="desktop-break" /> between you and the bottom.</p>
+          <div class="home-buttons">
+            <button class="button button-primary" id="play-button">DROP IN <span>↗</span></button>
+            <button class="button button-quiet" id="levels-button">CHOOSE A RUN <span>→</span></button>
+          </div>
+          <div class="control-note"><span class="control-icon">↔</span> DRAG TO STEER <i>·</i> DODGE THE CHAOS <i>·</i> GRAB THE STARS</div>
+        </div>
+        <div class="home-badge"><span>YOUR BEST</span><strong><b id="home-best">0</b> m</strong><small>LOCAL LEGEND</small></div>
+        <div class="scroll-cue"><span></span> LET IT RIDE</div>
+      </section>
+
+      <section class="overlay panel-overlay hidden" id="levels-screen">
+        <div class="panel">
+          <div class="panel-top"><div><div class="eyebrow"><span class="eyebrow-dot"></span> PICK YOUR LINE</div><h2>The mountain<br /><em>awaits.</em></h2></div><button class="close-button" id="close-levels" aria-label="Close level select">×</button></div>
+          <p class="panel-caption"><span id="unlocked-count">1</span> / 50 runs unlocked <span class="progress-mini"><i id="unlock-progress"></i></span></p>
+          <div class="level-grid" id="level-grid"></div>
+          <div class="panel-foot">Finish a run to unlock the next trail <span>✦</span></div>
+        </div>
+      </section>
+
+      <section class="overlay run-overlay hidden" id="pause-screen">
+        <div class="result-card">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> CATCH YOUR BREATH</div>
+          <h2>Taking a<br /><em>little break.</em></h2>
+          <p>Your run is paused. The mountain isn't going anywhere.</p>
+          <div class="result-actions"><button class="button button-primary" id="resume-button">BACK IN <span>↗</span></button><button class="button button-quiet" id="quit-button">END RUN <span>→</span></button></div>
+        </div>
+      </section>
+
+      <section class="overlay run-overlay hidden" id="finish-screen">
+        <div class="result-card">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> <span id="finish-label">TRAIL COMPLETE</span></div>
+          <h2 id="finish-title">That was<br /><em>all you.</em></h2>
+          <p id="finish-copy">You found your line all the way down.</p>
+          <div class="result-score"><strong id="final-distance">0</strong><span>METRES OF PURE SEND</span><span class="score-stars" id="final-stars">✦ ✦ ✦</span></div>
+          <div class="result-actions"><button class="button button-primary" id="next-button">NEXT RUN <span>↗</span></button><button class="button button-quiet" id="again-button">RUN IT BACK <span>→</span></button></div>
+        </div>
+      </section>
+
+      <button class="pause-button hidden" id="pause-button" aria-label="Pause game">Ⅱ</button>
+      <div class="footer-note"><span>© MOUNTAINSLIDE</span><span>BUILT FOR THE LONG WAY DOWN <i>✳</i></span></div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
